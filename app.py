@@ -1,8 +1,18 @@
 import streamlit as st
+import os
 import google.generativeai as genai
 
-# Configure API key
-genai.configure(api_key="AIzaSyDtLlKG5PZ8usGIpIutGv4rvSwc7qV-wwk")
+api_key = os.environ.get("GEMINI_API_KEY") or st.secrets.get("GEMINI_API_KEY")
+
+if not api_key:
+    st.error("API key missing! Set GEMINI_API_KEY in environment variables or Streamlit secrets.")
+    st.stop()
+
+genai.configure(api_key=api_key)
+
+# Rest of your app code...
+
+# Your existing code below...
 
 # App title & tagline
 st.title("🎓 AI-Powered Personalized Learning 📚")
@@ -43,3 +53,4 @@ if st.button("🚀 Get Personalized Learning Plan"):
 
     st.subheader(f"🎯 Personalized Learning Plan for {student_name}")
     st.write(response.text)
+
